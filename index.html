@@ -6,64 +6,35 @@
 </style>
 
 <style>
-#intro-cover{position:fixed;inset:0;z-index:9999;background:#f6f4ef;display:flex;align-items:center;justify-content:center;flex-direction:column;overflow:hidden;text-align:center;transition:opacity .85s ease,visibility .85s}
-#intro-cover .cover-top{position:absolute;top:28px;left:5vw;right:5vw;display:flex;justify-content:space-between;font:11px 'DM Mono',monospace;color:#777}
-#intro-cover .intro-title{font-size:clamp(26px,4vw,48px);font-weight:800;letter-spacing:-.07em;margin:0 0 10px}
-#intro-cover .intro-sub{font:12px 'DM Mono',monospace;color:#777;margin:0 0 8px}
-#pig-stage{width:min(90vw,520px);height:min(66vh,500px);display:grid;place-items:center;cursor:pointer;touch-action:pan-y}
-#pig-svg{width:100%;height:100%;overflow:visible}
-#pig-svg .eye{transform-box:fill-box;transform-origin:center;animation:pigBlink 3s infinite}
-@keyframes pigBlink{0%,3%,5%,100%{transform:scaleY(1)}4%{transform:scaleY(.08)}}
-#intro-cover .enter{border:1px solid #20201f;background:transparent;border-radius:100px;padding:14px 22px;font:12px 'DM Mono',monospace;cursor:pointer;transition:.25s;margin-top:12px}
-#intro-cover .enter:hover{background:#c7f36b;transform:translateY(-2px)}
-#intro-cover .hint{font:10px 'DM Mono',monospace;color:#aaa;margin-top:12px}
-#intro-cover.entering #pig-svg{transform-origin:50% 50%;will-change:transform;animation:spinPig 4.8s cubic-bezier(.22,.75,.2,1) both}
+#intro-cover{position:fixed;inset:0;z-index:9999;background:#171512;display:flex;align-items:center;justify-content:center;overflow:hidden;transition:opacity .85s ease,visibility .85s}
+#intro-cover .cover-top,#intro-cover .intro-sub,#intro-cover .intro-title,#intro-cover .enter,#intro-cover .hint{display:none}
+#pig-stage{position:absolute;inset:0;width:100vw;height:100dvh;display:grid;place-items:center;cursor:pointer;touch-action:pan-y;overflow:hidden}
+#pig-cover-image{display:block;width:100%;height:100%;object-fit:contain;object-position:center;user-select:none;-webkit-user-drag:none;will-change:transform}
+#intro-cover.entering #pig-cover-image{animation:spinPig 4.8s cubic-bezier(.22,.75,.2,1) both}
 @keyframes spinPig{0%{transform:rotate(0deg) scale(1)}18%{transform:rotate(42deg) scale(1.025)}72%{transform:rotate(300deg) scale(1.025)}100%{transform:rotate(360deg) scale(1)}}
 #intro-cover.leave{opacity:0;visibility:hidden;pointer-events:none}
 body.cover-open{overflow:hidden}
-@media(max-width:600px){#pig-stage{height:58vh}#intro-cover .cover-top{top:18px}}
+@media(max-width:600px){#pig-cover-image{object-fit:contain}}
 </style>
 <div id="intro-cover" aria-label="作品集封面">
-  <div class="cover-top"><span>孙冰意®</span><span>UI / INTERACTION DESIGN</span></div>
-  <p class="intro-sub">欢迎进入老大的作品集</p>
-  <h1 class="intro-title">孙冰意 · 杭州</h1>
-  <div id="pig-stage" title="移动鼠标摸摸小猪，点击进入">
-    <svg id="pig-svg" viewBox="0 0 627 417" xmlns="http://www.w3.org/2000/svg" aria-label="与参考图片比例一致的小猪角色">
-<g stroke="#30231f" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
-<path d="M205 267 L204 383 Q204 392 192 395 L174 399 Q166 402 180 403 L204 400 Q217 397 222 385 L244 344 L293 326 L344 355 L366 386 Q372 394 386 397 L411 402 Q423 403 412 399 L394 394 Q382 391 380 382 L380 267Z" fill="#8174b2"/>
-<path d="M207 168 Q184 185 174 204 L159 223 L186 248 L200 235 L219 197" fill="#f4b9a9"/>
-<path d="M184 248 L198 261 Q204 266 207 259 L201 251 L194 245" fill="#f4b9a9"/>
-<path id="arm-line" d="M373 174 Q399 195 421 224" fill="none" stroke="#f4b9a9" stroke-width="34"/>
-<path id="arm-outline" d="M373 174 Q399 195 421 224" fill="none" stroke="#30231f" stroke-width="2.8"/>
-<path d="M182 170 Q204 183 222 183 Q260 183 290 182 Q330 183 365 174 Q381 194 390 238 L390 267 L205 267 L205 238 Q210 194 182 170Z" fill="#f4b9a9"/>
-<path d="M195 73 L190 14 L235 54 Q271 44 302 47 Q338 47 370 53 L395 15 L390 74 Q421 94 420 132 Q423 156 400 175 Q374 191 335 186 Q300 190 269 185 Q230 190 202 179 Q164 168 161 136 Q159 103 195 73Z" fill="#f4b9a9"/>
-<path d="M205 85 L253 105" stroke="#251b18" stroke-width="16"/><path d="M321 105 L368 72" stroke="#251b18" stroke-width="16"/>
-<g class="eye"><ellipse cx="224" cy="111" rx="7" ry="8" fill="#251b18" stroke="none"/><ellipse cx="350" cy="107" rx="7" ry="8" fill="#251b18" stroke="none"/></g>
-<path d="M218 137 Q225 116 250 118 Q276 121 296 132 Q319 118 344 119 Q369 120 378 141 Q387 164 370 178 Q349 190 325 183 Q307 181 296 178 Q276 188 256 184 Q230 182 220 164 Q214 151 218 137Z" fill="#f6c7b8"/>
-<ellipse cx="252" cy="151" rx="11" ry="14" fill="#94510f"/><ellipse cx="326" cy="151" rx="9" ry="11" fill="#94510f"/><path d="M276 181 Q296 165 316 181 Q297 194 276 181Z" fill="#f4b9a9"/>
-<circle cx="245" cy="244" r="1.8" fill="#30231f" stroke="none"/><circle cx="338" cy="244" r="1.8" fill="#30231f" stroke="none"/>
-<g id="hand-follow" transform="translate(421 224)"><path d="M0 0 L-14 -10 Q-25 -14 -28 -6 Q-29 3 -12 13 L4 12Z" fill="#f4b9a9" stroke="#30231f" stroke-width="2.8"/></g></g>
-<g id="pig-sword" stroke="#30231f" stroke-width="2.5" stroke-linejoin="round"><path d="M380 282 L458 329 Q466 334 462 340 Q458 345 451 340 L375 290Z" fill="#f7e9e2"/><path d="M329 237 L375 266 Q383 271 379 280 Q374 287 365 282 L321 253Z" fill="#e62e46"/><path d="M326 234 Q334 231 341 238 L333 252 Q325 251 321 244 Q320 237 326 234Z" fill="#f2d75c"/><path d="M366 260 Q379 248 392 262 Q405 276 391 291 Q379 303 366 291 Q354 279 366 260Z" fill="#f2d75c"/></g></svg>
+  <div id="pig-stage" title="点击进入主页">
+    <img id="pig-cover-image" src="./assets/pig-cover.png" alt="孙冰意的作品集封面">
   </div>
-  <button class="enter" id="enter-portfolio">点一下进入主页 ↗</button>
-  <p class="hint">移动鼠标，小猪的手会跟着你 · 点击开启</p>
 </div>
 <script>
 document.body.classList.add('cover-open');
 (function(){
- const cover=document.getElementById('intro-cover'), stage=document.getElementById('pig-stage'), arm=document.getElementById('arm-line'), outline=document.getElementById('arm-outline'), hand=document.getElementById('hand-follow'), svg=document.getElementById('pig-svg');
- function move(e){
-   const rect=svg.getBoundingClientRect(); const x=(e.clientX-rect.left)/rect.width*627, y=(e.clientY-rect.top)/rect.height*417;
-   const sx=373,sy=174,dx=x-sx,dy=y-sy,dist=Math.hypot(dx,dy),reach=Math.min(dist,165),nx=dx/(dist||1),ny=dy/(dist||1);
-   const ex=sx+nx*reach,ey=sy+ny*reach;
-   const c1x=sx+nx*65-ny*18,c1y=sy+ny*65+nx*18,c2x=ex-nx*42+ny*10,c2y=ey-ny*42-nx*10;
-   const d='M'+sx+' '+sy+' C'+c1x+' '+c1y+' '+c2x+' '+c2y+' '+ex+' '+ey;
-   arm.setAttribute('d',d);outline.setAttribute('d',d);
-   hand.setAttribute('transform','translate('+ex+' '+ey+') rotate('+Math.atan2(dy,dx)*180/Math.PI+')');
+ const cover=document.getElementById('intro-cover'), stage=document.getElementById('pig-stage');
+ function enter(){
+   if(cover.classList.contains('entering'))return;
+   cover.classList.add('entering');
+   setTimeout(()=>{
+     cover.classList.add('leave');
+     document.body.classList.remove('cover-open');
+     document.body.classList.add('home-pig-visible');
+   },4750);
  }
- document.addEventListener('pointermove',move);
- function enter(){if(cover.classList.contains('entering'))return;cover.classList.add('entering');setTimeout(()=>{cover.classList.add('leave');document.body.classList.remove('cover-open');document.body.classList.add('home-pig-visible');},4750);}
- document.getElementById('enter-portfolio').addEventListener('click',enter);stage.addEventListener('click',enter);
+ stage.addEventListener('click',enter);
 })();
 </script>
 
