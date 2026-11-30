@@ -11,10 +11,7 @@
 #pig-stage{position:absolute;inset:0;width:100vw;height:100dvh;display:grid;place-items:center;cursor:pointer;touch-action:pan-y;overflow:hidden}
 #pig-cover-image{display:block;width:100%;height:100%;object-fit:contain;object-position:center;user-select:none;-webkit-user-drag:none}
 #pig-eye-blinks{position:absolute;width:100%;height:100%;inset:0;pointer-events:none}
-#pig-eye-blinks .lid{fill:#f5b9aa;stroke:#30231f;stroke-width:3.5;transform-box:fill-box;transform-origin:center;transform:scaleY(0);animation:pigBlink 3s infinite}
-#pig-eye-blinks .lid.left{animation-delay:0s}
-#pig-eye-blinks .lid.right{animation-delay:0s}
-@keyframes pigBlink{0%,2%,5%,100%{transform:scaleY(0)}3%,4%{transform:scaleY(1)}}
+#pig-eye-blinks .lid{fill:#f4b9a9;stroke:#30231f;stroke-width:2;}
 #intro-cover.leave{opacity:0;visibility:hidden;pointer-events:none}
 body.cover-open{overflow:hidden}
 @media(max-width:600px){#pig-cover-image{object-fit:contain}}
@@ -23,8 +20,12 @@ body.cover-open{overflow:hidden}
   <div id="pig-stage" title="点击进入主页">
     <img id="pig-cover-image" src="./assets/pig-cover.png" alt="孙冰意的作品集封面">
     <svg id="pig-eye-blinks" viewBox="0 0 1536 1024" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-      <ellipse class="lid left" cx="628" cy="425" rx="15" ry="14"/>
-      <ellipse class="lid right" cx="834" cy="475" rx="15" ry="14"/>
+      <ellipse class="lid left" cx="628" cy="425" rx="16" ry="14">
+        <animate attributeName="ry" values="14;1.5;14;14" keyTimes="0;0.48;0.53;1" dur="3s" repeatCount="indefinite"/>
+      </ellipse>
+      <ellipse class="lid right" cx="834" cy="475" rx="16" ry="14">
+        <animate attributeName="ry" values="14;1.5;14;14" keyTimes="0;0.48;0.53;1" dur="3s" repeatCount="indefinite"/>
+      </ellipse>
     </svg>
   </div>
 </div>
