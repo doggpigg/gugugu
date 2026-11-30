@@ -53,10 +53,10 @@ document.body.classList.add('cover-open');
 (function(){
  const cover=document.getElementById('intro-cover'), stage=document.getElementById('pig-stage'), arm=document.getElementById('arm-line'), outline=document.getElementById('arm-outline'), hand=document.getElementById('hand-follow'), svg=document.getElementById('pig-svg');
  function move(e){
-   const x=e.clientX/window.innerWidth*627, y=e.clientY/window.innerHeight*417;
-   const sx=373,sy=174,dx=x-sx,dy=y-sy,dist=Math.hypot(dx,dy),reach=Math.min(dist,850),nx=dx/(dist||1),ny=dy/(dist||1);
+   const rect=svg.getBoundingClientRect(); const x=(e.clientX-rect.left)/rect.width*627, y=(e.clientY-rect.top)/rect.height*417;
+   const sx=373,sy=174,dx=x-sx,dy=y-sy,dist=Math.hypot(dx,dy),reach=Math.min(dist,165),nx=dx/(dist||1),ny=dy/(dist||1);
    const ex=sx+nx*reach,ey=sy+ny*reach;
-   const c1x=sx+nx*105-ny*22,c1y=sy+ny*105+nx*22,c2x=ex-nx*70+ny*15,c2y=ey-ny*70-nx*15;
+   const c1x=sx+nx*65-ny*18,c1y=sy+ny*65+nx*18,c2x=ex-nx*42+ny*10,c2y=ey-ny*42-nx*10;
    const d='M'+sx+' '+sy+' C'+c1x+' '+c1y+' '+c2x+' '+c2y+' '+ex+' '+ey;
    arm.setAttribute('d',d);outline.setAttribute('d',d);
    hand.setAttribute('transform','translate('+ex+' '+ey+') rotate('+Math.atan2(dy,dx)*180/Math.PI+')');
