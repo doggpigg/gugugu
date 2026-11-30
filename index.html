@@ -9,10 +9,11 @@
 #intro-cover{position:fixed;inset:0;z-index:9999;background:#f6f4ef;display:flex;align-items:center;justify-content:center;overflow:hidden;transition:opacity .85s ease,visibility .85s}
 #intro-cover .cover-top,#intro-cover .intro-sub,#intro-cover .intro-title,#intro-cover .enter,#intro-cover .hint{display:none}
 #pig-stage{position:absolute;inset:0;width:100vw;height:100dvh;display:grid;place-items:center;cursor:pointer;touch-action:pan-y;overflow:hidden}
-#pig-cover-image{display:block;width:100%;height:100%;object-fit:contain;object-position:center;user-select:none;-webkit-user-drag:none}
-#pig-eye-blinks{position:absolute;width:100%;height:100%;inset:0;pointer-events:none}
-#pig-eye-blinks .pupil{fill:#211b19;transform-box:fill-box;transform-origin:center;animation:pigBlink 3s infinite}
-@keyframes pigBlink{0%,3%,5%,100%{transform:scaleY(1)}4%{transform:scaleY(.08)}}
+#pig-cover-image{position:relative;z-index:1;display:block;width:100%;height:100%;object-fit:contain;object-position:center;user-select:none;-webkit-user-drag:none}
+#pig-eye-blinks{position:absolute;z-index:2;width:100%;height:100%;inset:0;pointer-events:none;display:block}
+#pig-eye-blinks .pupil{fill:#211b19}
+#pig-eye-blinks .eyelid{fill:#f8cabc;stroke:none;transform-box:fill-box;transform-origin:center;animation:pigLidBlink 3s infinite}
+@keyframes pigLidBlink{0%,88%,94%,100%{transform:scaleY(0)}90%,92%{transform:scaleY(1)}}
 #intro-cover.leave{opacity:0;visibility:hidden;pointer-events:none}
 body.cover-open{overflow:hidden}
 @media(max-width:600px){#pig-cover-image{object-fit:contain}}
@@ -22,10 +23,12 @@ body.cover-open{overflow:hidden}
     <img id="pig-cover-image" src="./assets/pig-cover.png" alt="孙冰意的作品集封面">
     <svg id="pig-eye-blinks" viewBox="0 0 1536 1024" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
       <g class="eye-pair">
-        <ellipse cx="627" cy="424" rx="15" ry="15" fill="#f5b9ad"/>
-        <ellipse cx="834" cy="475" rx="15" ry="15" fill="#f5b9ad"/>
+        <ellipse cx="627" cy="424" rx="17" ry="17" fill="#f8cabc"/>
+        <ellipse cx="834" cy="475" rx="17" ry="17" fill="#f8cabc"/>
         <ellipse class="pupil" cx="627" cy="424" rx="11.5" ry="12.5"/>
         <ellipse class="pupil" cx="834" cy="475" rx="11.5" ry="12.5"/>
+        <ellipse class="eyelid" cx="627" cy="424" rx="17" ry="17"/>
+        <ellipse class="eyelid" cx="834" cy="475" rx="17" ry="17"/>
       </g>
     </svg>
   </div>
