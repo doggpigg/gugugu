@@ -68,12 +68,15 @@ document.body.classList.add('cover-open');
 </script>
 
 <style>
-#corner-pig{position:fixed;right:22px;bottom:18px;width:112px;height:auto;z-index:5000;pointer-events:none;filter:drop-shadow(0 5px 8px #0002);transition:transform .25s ease}
+#corner-pig{position:fixed;right:22px;bottom:18px;width:124px;height:auto;z-index:5000;pointer-events:none;filter:drop-shadow(0 5px 8px #0002);transform-origin:50% 100%;animation:cornerPigFloat 4s ease-in-out infinite}
 #corner-pig img{display:block;width:100%;height:auto}
 #corner-pig .gaze{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-#corner-pig .pupil{transition:transform .12s ease-out}
-@media(max-width:600px){#corner-pig{width:82px;right:10px;bottom:10px}}
-@media(prefers-reduced-motion:reduce){#corner-pig{transition:none}#corner-pig .pupil{transition:none}}
+#corner-pig .pupil{transition:transform .13s cubic-bezier(.2,.8,.2,1);transform-box:fill-box;transform-origin:center}
+#corner-pig .pupil circle{animation:cornerPigBlink 3s infinite}
+@keyframes cornerPigBlink{0%,2%,4%,100%{transform:scaleY(1)}3%{transform:scaleY(.08)}}
+@keyframes cornerPigFloat{0%,100%{translate:0 0}50%{translate:0 -3px}}
+@media(max-width:600px){#corner-pig{width:92px;right:10px;bottom:10px}}
+@media(prefers-reduced-motion:reduce){#corner-pig{animation:none}#corner-pig .pupil{transition:none}#corner-pig .pupil circle{animation:none}}
 </style>
 <header class="nav wrap"><b>孙冰意®</b><div><a href="#work">作品 ↘</a><a href="#about">关于 ↘</a><a href="#contact">联系 ↘</a></div><span class="mono status">开放合作机会</span></header>
 <main><section class="hero wrap"><p class="mono">UI / UX 设计师 · 交互设计学生</p><h1>用设计<br>表达<span class="italic">想法。</span> ✳</h1><div class="hero-bottom"><p class="intro">我将日常观察转化为有温度的数字体验，探索人与界面、像素与有意义互动之间的可能性。</p><a class="circle" href="#work">↓</a><p class="mono">所在地：杭州<br>作品集 · 2026</p></div></section>
@@ -87,6 +90,21 @@ document.body.classList.add('cover-open');
 <section class="about wrap" id="about"><div><p class="mono">02 / 关于我</p><h2>保持<br><span class="italic">好奇。</span></h2></div><div><p>我是一名喜欢观察细节的设计学生：人们如何穿梭于空间，数字体验在哪些地方令人困惑，以及什么样的互动会带来惊喜。</p><p>我正在学习将这些观察转化为有目的的设计，用视觉表达、同理心与好奇心创造更好的体验。</p><div class="skills"><span>界面设计</span><span>用户研究</span><span>原型制作</span><span>交互设计</span><span>Figma</span></div></div></section><section class="contact wrap" id="contact"><p class="mono">03 / 联系我</p><h2>有想法？<br><span class="italic">聊聊吧。</span></h2><a class="contact-link" href="mailto:请补充邮箱">欢迎联系 ↗ · hello@example.com</a></section></main><div id="corner-pig" aria-label="一直看着你的粉色小猪"><img src="./assets/pig.png" alt="粉色小猪角色"><svg class="gaze" viewBox="0 0 100 105" aria-hidden="true"><circle cx="25" cy="27" r="4.3" fill="#f4b7a9"/><circle cx="70" cy="25" r="6.1" fill="#f4b7a9"/><g id="pig-gaze-left" class="pupil"><circle cx="25" cy="27" r="2.5" fill="#211b18"/></g><g id="pig-gaze-right" class="pupil"><circle cx="70" cy="25" r="4.5" fill="#211b18"/></g></svg></div>
 <footer class="footer wrap"><span>孙冰意®</span><span>用设计表达想法。</span><span>© 2026</span></footer>
 <script>
-(()=>{const left=document.getElementById('pig-gaze-left'),right=document.getElementById('pig-gaze-right');if(!left||!right)return;const look=(x,y)=>{const nx=Math.max(-1,Math.min(1,(x/window.innerWidth-.5)*2)),ny=Math.max(-1,Math.min(1,(y/window.innerHeight-.5)*2));const dx=nx*2.5,dy=ny*1.6;left.setAttribute('transform',`translate(${dx} ${dy})`);right.setAttribute('transform',`translate(${dx} ${dy})`)};window.addEventListener('pointermove',e=>look(e.clientX,e.clientY),{passive:true});window.addEventListener('touchmove',e=>{if(e.touches[0])look(e.touches[0].clientX,e.touches[0].clientY)},{passive:true});})();
+(()=>{
+ const left=document.getElementById('pig-gaze-left'),right=document.getElementById('pig-gaze-right');
+ if(!left||!right)return;
+ const pupils=[left,right],keys=new Set();
+ let pointerActive=false,lastPointer=0;
+ const apply=(x,y)=>{const dx=Math.max(-2.7,Math.min(2.7,x)),dy=Math.max(-1.8,Math.min(1.8,y));pupils.forEach(p=>p.setAttribute('transform',`translate(${dx} ${dy})`));};
+ const pointerLook=(x,y)=>{pointerActive=true;lastPointer=Date.now();apply(((x/window.innerWidth)-.5)*5.2,((y/window.innerHeight)-.5)*3.4);};
+ const keyLook=()=>{const x=(keys.has('ArrowRight')||keys.has('d')||keys.has('D')?1:0)-(keys.has('ArrowLeft')||keys.has('a')||keys.has('A')?1:0);const y=(keys.has('ArrowDown')||keys.has('s')||keys.has('S')?1:0)-(keys.has('ArrowUp')||keys.has('w')||keys.has('W')?1:0);apply(x*2.5,y*1.5);};
+ window.addEventListener('pointermove',e=>pointerLook(e.clientX,e.clientY),{passive:true});
+ window.addEventListener('pointerleave',()=>{pointerActive=false;if(!keys.size)apply(0,0);});
+ window.addEventListener('touchmove',e=>{if(e.touches[0])pointerLook(e.touches[0].clientX,e.touches[0].clientY);},{passive:true});
+ window.addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','w','a','s','d','W','A','S','D'].includes(e.key)){keys.add(e.key);keyLook();}});
+ window.addEventListener('keyup',e=>{keys.delete(e.key);keyLook();});
+ window.addEventListener('blur',()=>{keys.clear();pointerActive=false;apply(0,0);});
+ setInterval(()=>{if(pointerActive&&!keys.size&&Date.now()-lastPointer>2500){pointerActive=false;apply(0,0);}},500);
+})();
 </script>
 </html>
