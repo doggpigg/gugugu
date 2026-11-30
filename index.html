@@ -68,8 +68,8 @@ document.body.classList.add('cover-open');
 </script>
 
 <style>
-#home-pig{position:fixed;right:clamp(12px,3vw,42px);bottom:0;width:clamp(112px,16vw,190px);height:clamp(112px,16vw,190px);z-index:20;display:grid;place-items:end center;opacity:0;transform:translateY(18px) rotate(-4deg);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1);pointer-events:none}
-body.home-pig-visible #home-pig{opacity:1;transform:translateY(0) rotate(-4deg)}
+#home-pig{position:fixed;right:clamp(12px,3vw,42px);bottom:0;width:clamp(112px,16vw,190px);height:clamp(112px,16vw,190px);z-index:20;display:grid;place-items:end center;opacity:1;transform:translateY(0) rotate(-4deg);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+body.cover-open #home-pig{opacity:0;transform:translateY(18px) rotate(-4deg)}
 #home-pig img{width:100%;height:100%;object-fit:contain;object-position:bottom;image-rendering:auto;filter:drop-shadow(0 3px 1px #0002)}
 #home-pig .eye{transform:translateY(-5px);transform-box:fill-box;transform-origin:center}
 @media(max-width:600px){#home-pig{width:105px;height:112px;right:8px}}
