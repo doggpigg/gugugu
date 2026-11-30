@@ -30,10 +30,14 @@ body.cover-open{overflow:hidden}
   <div id="pig-stage" title="移动鼠标摸摸小猪，点击进入">
     <svg id="pig-svg" viewBox="0 0 500 480" xmlns="http://www.w3.org/2000/svg" aria-label="挥手的小猪角色">
       <g stroke="#30231f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
-        <!-- legs and body -->
+        <!-- trousers: preserve original silhouette and width exactly -->
         <path d="M155 300 L155 416 Q150 429 132 430 L115 436 Q112 441 126 442 L161 438 Q174 432 176 418 L205 344 L246 315 L287 344 L323 418 Q327 433 345 438 L380 442 Q394 440 385 435 L365 430 Q348 428 345 416 L345 300Z" fill="#8174b2"/>
+        <!-- both arms sit behind the torso -->
         <path d="M153 202 Q113 230 87 282 L122 312 L143 290 L159 250" fill="#f4b9a9"/>
-        <path d="M356 204 Q388 225 416 279 L391 305 L370 283 L350 250" fill="#f4b9a9"/>
+        <path id="arm-line" d="M350 205 Q385 236 397 281" fill="none" stroke="#f4b9a9" stroke-width="25"/>
+        <path id="arm-outline" d="M350 205 Q385 236 397 281" fill="none" stroke="#30231f" stroke-width="3"/>
+        <!-- full pink torso -->
+        <path d="M181 196 Q201 188 224 190 Q250 198 276 190 Q301 188 321 196 Q345 215 350 266 L350 300 L155 300 L155 266 Q160 215 181 196Z" fill="#f4b9a9"/>
         <!-- head -->
         <path d="M126 104 L115 30 L164 74 Q213 52 290 70 L340 31 L333 104 Q379 120 379 167 Q375 204 338 224 Q300 242 250 235 Q200 242 161 223 Q121 204 115 166 Q112 129 126 104Z" fill="#f4b9a9"/>
         <!-- eyebrows -->
@@ -47,22 +51,20 @@ body.cover-open{overflow:hidden}
         <path d="M232 226 Q250 207 268 226 Q250 240 232 226Z" fill="#f4b9a9"/>
         <!-- belly details -->
         <circle cx="190" cy="276" r="2" fill="#30231f" stroke="none"/><circle cx="310" cy="276" r="2" fill="#30231f" stroke="none"/>
-        <!-- left hand -->
+        <!-- left hoof, as in the reference -->
         <path d="M122 308 L107 298 Q98 294 95 302 Q95 311 111 319 L126 319" fill="#f4b9a9"/>
-        <!-- right arm controlled -->
-        <path id="arm-line" d="M350 282 Q382 294 400 315" fill="none" stroke="#f4b9a9" stroke-width="25"/>
-        <path id="arm-outline" d="M350 282 Q382 294 400 315" fill="none" stroke="#30231f" stroke-width="3"/>
-        <g id="hand-follow" transform="translate(400 315) rotate(35)">
-          <ellipse cx="0" cy="0" rx="21" ry="16" fill="#f4b9a9"/>
-          <path d="M12 -4 Q24 -13 28 -6 Q32 2 19 7" fill="#f4b9a9"/>
+        <!-- mirrored right hoof follows pointer; arm can stretch across the viewport -->
+        <g id="hand-follow" transform="translate(397 281)">
+          <path d="M0 0 L-15 -10 Q-24 -14 -27 -6 Q-27 3 -11 11 L5 11Z" fill="#f4b9a9"/>
         </g>
       </g>
-      <!-- cigar/toy baton from reference -->
-      <g transform="translate(337 291) rotate(32)">
-        <rect x="-8" y="-8" width="125" height="18" rx="8" fill="#e62e46" stroke="#30231f" stroke-width="2"/>
-        <rect x="-10" y="-8" width="19" height="18" rx="6" fill="#f2d75c" stroke="#30231f" stroke-width="2"/>
-      </g>
-    </svg>
+      <!-- sword at the right hip: fixed in place, including its yellow hilt and guard -->
+      <g id="pig-sword" transform="translate(0 0)" stroke="#30231f" stroke-width="2.4" stroke-linejoin="round">
+        <path d="M379 278 L455 328 Q462 333 458 339 Q454 344 448 338 L374 289Z" fill="#f7e9e2"/>
+        <path d="M333 238 L378 267 Q386 273 379 282 Q373 289 365 283 L322 253Z" fill="#e62e46"/>
+        <path d="M327 234 Q334 231 341 239 L333 252 Q325 250 321 244 Q321 237 327 234Z" fill="#f2d75c"/>
+        <path d="M365 260 Q379 248 392 262 Q405 276 391 291 Q379 303 366 291 Q354 279 365 260Z" fill="#f2d75c"/>
+      </g>    </svg>
   </div>
   <button class="enter" id="enter-portfolio">点一下进入主页 ↗</button>
   <p class="hint">移动鼠标，小猪的手会跟着你 · 点击开启</p>
@@ -72,14 +74,15 @@ document.body.classList.add('cover-open');
 (function(){
  const cover=document.getElementById('intro-cover'), stage=document.getElementById('pig-stage'), arm=document.getElementById('arm-line'), outline=document.getElementById('arm-outline'), hand=document.getElementById('hand-follow'), svg=document.getElementById('pig-svg');
  function move(e){
-   const rect=stage.getBoundingClientRect(), x=(e.clientX-rect.left)/rect.width*500, y=(e.clientY-rect.top)/rect.height*480;
-   const sx=350,sy=282,dx=x-sx,dy=y-sy,dist=Math.hypot(dx,dy),clamp=Math.min(dist,220),nx=dx/(dist||1),ny=dy/(dist||1);
-   const ex=sx+nx*clamp,ey=sy+ny*clamp;
-   const c1x=sx+nx*60-ny*20,c1y=sy+ny*60+nx*20,c2x=ex-nx*45+ny*15,c2y=ey-ny*45-nx*15;
+   const x=e.clientX/window.innerWidth*500, y=e.clientY/window.innerHeight*480;
+   const sx=350,sy=205,dx=x-sx,dy=y-sy,dist=Math.hypot(dx,dy),reach=Math.min(dist,620),nx=dx/(dist||1),ny=dy/(dist||1);
+   const ex=sx+nx*reach,ey=sy+ny*reach;
+   const c1x=sx+nx*100-ny*22,c1y=sy+ny*100+nx*22,c2x=ex-nx*75+ny*12,c2y=ey-ny*75-nx*12;
    const d='M'+sx+' '+sy+' C'+c1x+' '+c1y+' '+c2x+' '+c2y+' '+ex+' '+ey;
-   arm.setAttribute('d',d);outline.setAttribute('d',d);hand.setAttribute('transform','translate('+ex+' '+ey+') rotate('+Math.atan2(dy,dx)*180/Math.PI+')');
+   arm.setAttribute('d',d);outline.setAttribute('d',d);
+   hand.setAttribute('transform','translate('+ex+' '+ey+') rotate('+Math.atan2(dy,dx)*180/Math.PI+')');
  }
- stage.addEventListener('pointermove',move);
+ document.addEventListener('pointermove',move);
  function enter(){if(cover.classList.contains('entering'))return;cover.classList.add('entering');setTimeout(()=>{cover.classList.add('leave');document.body.classList.remove('cover-open');},2050);}
  document.getElementById('enter-portfolio').addEventListener('click',enter);stage.addEventListener('click',enter);
 })();
