@@ -17,7 +17,7 @@
 #intro-cover .enter{border:1px solid #20201f;background:transparent;border-radius:100px;padding:14px 22px;font:12px 'DM Mono',monospace;cursor:pointer;transition:.25s;margin-top:12px}
 #intro-cover .enter:hover{background:#c7f36b;transform:translateY(-2px)}
 #intro-cover .hint{font:10px 'DM Mono',monospace;color:#aaa;margin-top:12px}
-#intro-cover.entering #pig-svg{transform-origin:50% 50%;will-change:transform;animation:spinPig 2.1s cubic-bezier(.22,.75,.2,1) both}
+#intro-cover.entering #pig-svg{transform-origin:50% 50%;will-change:transform;animation:spinPig 4.8s cubic-bezier(.22,.75,.2,1) both}
 @keyframes spinPig{0%{transform:rotate(0deg) scale(1)}18%{transform:rotate(42deg) scale(1.025)}72%{transform:rotate(300deg) scale(1.025)}100%{transform:rotate(360deg) scale(1)}}
 #intro-cover.leave{opacity:0;visibility:hidden;pointer-events:none}
 body.cover-open{overflow:hidden}
@@ -25,7 +25,7 @@ body.cover-open{overflow:hidden}
 </style>
 <div id="intro-cover" aria-label="作品集封面">
   <div class="cover-top"><span>孙冰意®</span><span>UI / INTERACTION DESIGN</span></div>
-  <p class="intro-sub">你好，欢迎来到我的作品集</p>
+  <p class="intro-sub">欢迎进入老大的作品集</p>
   <h1 class="intro-title">孙冰意 · 杭州</h1>
   <div id="pig-stage" title="移动鼠标摸摸小猪，点击进入">
     <svg id="pig-svg" viewBox="0 0 627 417" xmlns="http://www.w3.org/2000/svg" aria-label="与参考图片比例一致的小猪角色">
@@ -62,7 +62,7 @@ document.body.classList.add('cover-open');
    hand.setAttribute('transform','translate('+ex+' '+ey+') rotate('+Math.atan2(dy,dx)*180/Math.PI+')');
  }
  document.addEventListener('pointermove',move);
- function enter(){if(cover.classList.contains('entering'))return;cover.classList.add('entering');setTimeout(()=>{cover.classList.add('leave');document.body.classList.remove('cover-open');document.body.classList.add('home-pig-visible');},2050);}
+ function enter(){if(cover.classList.contains('entering'))return;cover.classList.add('entering');setTimeout(()=>{cover.classList.add('leave');document.body.classList.remove('cover-open');document.body.classList.add('home-pig-visible');},4750);}
  document.getElementById('enter-portfolio').addEventListener('click',enter);stage.addEventListener('click',enter);
 })();
 </script>
