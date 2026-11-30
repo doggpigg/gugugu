@@ -56,11 +56,10 @@ document.body.classList.add('cover-open');
 body.home-pig-visible .dashboard-character{animation:pig-arrive 1.8s cubic-bezier(.2,.75,.25,1) forwards}
 @keyframes pig-arrive{0%{opacity:0;transform:rotate(-190deg) scale(.78)}70%{opacity:1;transform:rotate(12deg) scale(1.04)}100%{opacity:1;transform:rotate(0) scale(1)}}
 .dashboard-character img{width:100%;height:100%;object-fit:contain;display:block}
-.dashboard-arm{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:-1}
-.dashboard-arm path{fill:none;stroke-linecap:round;stroke-linejoin:round}
-.dashboard-arm .outline{stroke:#4b342e;stroke-width:19}
-.dashboard-arm .skin{stroke:#e8b5a8;stroke-width:14}
-.dashboard-arm .hand{fill:#e8b5a8;stroke:#4b342e;stroke-width:3}
+.dashboard-tail{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:-1;pointer-events:none}
+.dashboard-tail path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.dashboard-tail .tail-outline{stroke:#4b342e;stroke-width:13}
+.dashboard-tail .tail-skin{stroke:#e8b5a8;stroke-width:8}
 .dashboard-character .blink-layer{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .dashboard-character .blink-lid{fill:#e8b5a8;transform:scaleY(0);transform-box:fill-box;transform-origin:center;animation:home-pig-blink 3s infinite}
 @keyframes home-pig-blink{0%,94%,100%{transform:scaleY(0)}95%,97%{transform:scaleY(1)}}
@@ -87,7 +86,7 @@ body.cover-open #home-pig{opacity:0;transform:translateY(18px) rotate(-4deg)}
   <a class="dashboard-module designboard" href="#habit"><span class="num">03 / DESIGN BOARD</span><strong>设计版</strong><span>视觉与灵感整理 ↗</span></a>
   <a class="dashboard-module handcraft" href="#about"><span class="num">04 / HANDMADE</span><strong>手作</strong><span>用双手创造细节 ↗</span></a>
   <div class="dashboard-character" id="dashboard-character" aria-label="肥嘟嘟左卫门">
-   <svg class="dashboard-arm" viewBox="0 0 237 260" aria-hidden="true"><path class="outline" id="arm-outline" d="M40 151 Q22 150 12 132"/><path class="skin" id="arm-skin" d="M40 151 Q22 150 12 132"/><circle class="hand" id="arm-hand" cx="12" cy="132" r="10"/></svg>
+   <svg class="dashboard-tail" viewBox="0 0 237 260" aria-hidden="true"><path class="tail-outline" id="tail-outline" d="M190 184 C208 180 218 191 215 204 C212 216 197 216 198 204 C199 196 210 197 211 204"/><path class="tail-skin" id="tail-skin" d="M190 184 C208 180 218 191 215 204 C212 216 197 216 198 204 C199 196 210 197 211 204"/></svg>
    <img src="./assets/pig-clear.png" alt="肥嘟嘟左卫门">
    <svg class="blink-layer" viewBox="0 0 237 260" aria-hidden="true">
     <ellipse class="blink-lid" cx="55" cy="70" rx="8" ry="8"/>
@@ -98,9 +97,10 @@ body.cover-open #home-pig{opacity:0;transform:translateY(18px) rotate(-4deg)}
  <p class="dashboard-note">MOVE YOUR CURSOR TO SAY HELLO · SCROLL TO EXPLORE</p>
 </section>
 <script>
-(()=>{const stage=document.getElementById('dashboard-stage'),character=document.getElementById('dashboard-character'),outline=document.getElementById('arm-outline'),skin=document.getElementById('arm-skin'),hand=document.getElementById('arm-hand');if(!stage||!character)return;
-function move(e){if(matchMedia('(pointer:coarse)').matches)return;const r=character.getBoundingClientRect();const x=Math.max(-15,Math.min(255,(e.clientX-r.left)/r.width*237));const y=Math.max(85,Math.min(210,(e.clientY-r.top)/r.height*260));const sx=40,sy=151;const d='M'+sx+' '+sy+' Q'+((sx+x)/2-8)+' '+((sy+y)/2-16)+' '+x+' '+y;outline.setAttribute('d',d);skin.setAttribute('d',d);hand.setAttribute('cx',x);hand.setAttribute('cy',y);}
-stage.addEventListener('pointermove',move);stage.addEventListener('pointerleave',()=>{const d='M40 151 Q22 150 12 132';outline.setAttribute('d',d);skin.setAttribute('d',d);hand.setAttribute('cx',12);hand.setAttribute('cy',132);});
+(()=>{const stage=document.getElementById('dashboard-stage'),character=document.getElementById('dashboard-character'),outline=document.getElementById('tail-outline'),skin=document.getElementById('tail-skin');if(!stage||!character||!outline||!skin)return;
+const base="M190 184 C208 180 218 191 215 204 C212 216 197 216 198 204 C199 196 210 197 211 204";
+function move(e){if(matchMedia('(pointer:coarse)').matches)return;const r=character.getBoundingClientRect();const x=Math.max(110,Math.min(285,(e.clientX-r.left)/r.width*237));const y=Math.max(95,Math.min(245,(e.clientY-r.top)/r.height*260));const dx=x-190,dy=y-184;const d='M190 184 C'+(202+dx*.22)+' '+(174+dy*.18)+' '+(210+dx*.72)+' '+(184+dy*.65)+' '+x+' '+y+' C'+(x+15)+' '+(y+13)+' '+(x-5)+' '+(y+22)+' '+(x-10)+' '+(y+9)+' C'+(x-13)+' '+(y-1)+' '+(x+1)+' '+(y-4)+' '+(x+4)+' '+(y+5);outline.setAttribute('d',d);skin.setAttribute('d',d);}
+stage.addEventListener('pointermove',move);stage.addEventListener('pointerleave',()=>{outline.setAttribute('d',base);skin.setAttribute('d',base);});
 })();
 </script>
 <section class="section wrap" id="work"><div class="heading"><div><p class="mono">01 / 精选作品</p><h2>我的<br><span class="italic">设计作品。</span></h2></div><p class="mono">项目 · 概念 · 交互</p></div><div class="grid">
