@@ -44,6 +44,10 @@ document.body.classList.add('cover-open');
 .dashboard-head p{max-width:270px;color:#777;font-size:13px;line-height:1.7}
 .dashboard-stage{position:relative;min-height:480px;display:grid;grid-template-columns:1fr minmax(220px,340px) 1fr;grid-template-rows:1fr 1fr;align-items:center;gap:20px;isolation:isolate}
 .dashboard-module{position:relative;min-height:150px;padding:22px 24px;border:1px solid #dedbd2;border-radius:22px;background:#ffffffa8;display:flex;flex-direction:column;justify-content:space-between;transition:transform .25s,background .25s;z-index:2}
+.dashboard-module{position:relative;z-index:30;pointer-events:auto;cursor:pointer;touch-action:manipulation}
+.dashboard-character{z-index:1;pointer-events:none}
+.dashboard-character *{pointer-events:none}
+.dashboard-stage{isolation:isolate}
 .dashboard-module:hover{transform:translateY(-5px);background:#fff}
 .dashboard-module .num{font:11px 'DM Mono',monospace;color:#888}
 .dashboard-module strong{font-size:clamp(22px,3vw,32px);letter-spacing:-.06em}
